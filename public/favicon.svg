@@ -1,0 +1,21 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="88" fill="#E3A038" />
+  <g transform="translate(98 145) rotate(-50) scale(0.85)">
+    <path d="M0,0 C-20,-10 -16,-46 -2,-70 C14,-48 18,-12 0,0 Z" fill="#8FBF7F" stroke="#20351F" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+  <g transform="translate(95 140) rotate(-26) scale(1.0)">
+    <path d="M0,0 C-14,-12 -18,-48 0,-72 C16,-46 20,-10 0,0 Z" fill="#4C7A4A" stroke="#20351F" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+  <g transform="translate(101 136) rotate(-6) scale(1.1)">
+    <path d="M0,0 C-14,-14 -10,-50 -1,-76 C11,-52 15,-16 0,0 Z" fill="#8FBF7F" stroke="#20351F" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+  <g transform="translate(104 138) rotate(14) scale(1.0)">
+    <path d="M0,0 C-20,-10 -16,-46 -2,-70 C14,-48 18,-12 0,0 Z" fill="#4C7A4A" stroke="#20351F" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+  <g transform="translate(107 142) rotate(34) scale(0.9)">
+    <path d="M0,0 C-14,-12 -18,-48 0,-72 C16,-46 20,-10 0,0 Z" fill="#8FBF7F" stroke="#20351F" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+  <g transform="translate(110 146) rotate(54) scale(0.8)">
+    <path d="M0,0 C-14,-14 -10,-50 -1,-76 C11,-52 15,-16 0,0 Z" fill="#4C7A4A" stroke="#20351F" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+</svg>
