@@ -164,7 +164,7 @@ export default function RevenueCalculator() {
                 {formatCurrency(displayRevenue)}
               </div>
               <p className="mx-auto mt-3 max-w-md text-body-sm text-muted">
-                Based on converting roughly 10% of your list — a
+                Based on converting roughly 1% of your list — a
                 conservative, honest starting point, not a guarantee.
               </p>
             </div>
@@ -191,7 +191,7 @@ export default function RevenueCalculator() {
                 variants={breakdownStep}
                 className="flex items-center justify-between rounded-md border border-border bg-background px-5 py-3.5 text-body-sm"
               >
-                <span className="text-muted">≈10% engaged portion</span>
+                <span className="text-muted">≈1% engaged portion</span>
                 <span className="font-medium text-green-deep">
                   {formatNumber(displayEngaged)} subscribers
                 </span>

@@ -3,7 +3,7 @@
  * "estimated recoverable revenue" figure shown on the landing page
  * teaser and the full calculator page.
  */
-export const ENGAGEMENT_RATE = 0.1;
+export const ENGAGEMENT_RATE = 0.01;
 
 export type RevenueEstimateInputs = {
   listSize: number;
@@ -17,7 +17,7 @@ export type RevenueEstimateBreakdown = {
   estimatedRevenue: number;
 };
 
-/** Single source of truth for the revenue estimate formula: (listSize × 0.10) × avgPrice. */
+/** Single source of truth for the revenue estimate formula: (listSize × 0.01) × avgPrice. */
 export function calculateRevenue({
   listSize,
   avgPrice,
