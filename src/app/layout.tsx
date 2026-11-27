@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
-import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
+import { Space_Grotesk, Inter } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/lib/siteConfig";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const display = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
-const inter = Inter({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   weight: ["400", "500", "600", "700"],
@@ -24,8 +22,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.siteName} — ${siteConfig.tagline}`,
-    template: `%s — ${siteConfig.siteName}`,
+    default: `${siteConfig.siteName}: $500 cashback on Deel`,
+    template: `%s | ${siteConfig.siteName}`,
   },
   description: siteConfig.description,
   icons: {
@@ -33,36 +31,28 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: siteConfig.siteName,
+    title: `${siteConfig.siteName}: $500 cashback on Deel`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.siteName,
     type: "website",
-    // TODO: add a real 1200x630 social share image at /public/images/og-image.png
-    // and reference it here (images: [{ url: "/images/og-image.png", width: 1200, height: 630 }])
-    // before going live — without one, shared links fall back to a plain text card.
   },
   twitter: {
-    card: "summary_large_image",
-    title: siteConfig.siteName,
+    card: "summary",
+    title: `${siteConfig.siteName}: $500 cashback on Deel`,
     description: siteConfig.description,
-    // TODO: add siteConfig.socials Twitter handle here once confirmed, e.g. creator: "@remintlist"
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      <body className="font-sans antialiased bg-background text-foreground">
-        <SmoothScrollProvider>
-          <Navbar />
-          {children}
-          <Footer />
-        </SmoothScrollProvider>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <body className="font-sans antialiased bg-ink text-fg">
+        <Navbar />
+        <main className="pt-[92px]">{children}</main>
+        <Footer />
       </body>
     </html>
   );

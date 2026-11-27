@@ -3,129 +3,54 @@
 @tailwind utilities;
 
 :root {
-  /* Backgrounds */
-  --background: #faf6ec;
-  --background-alt: #f3ebda;
-
-  /* Text */
-  --foreground: #1b2b1e;
-  --muted: #746e5b;
-
-  /* Greens */
-  --green-deep: #20351f;
-  --green-mid: #4c7a4a;
-  --green-light: #8fbf7f;
-
-  /* Amber accent */
-  --amber: #e3a038;
-  --amber-soft: #f3d9a4;
-  /*
-   * Darker variant of --amber for use as TEXT on cream/cream-alt
-   * backgrounds (eyebrow labels, active states, error text). The base
-   * --amber only reaches ~2.1:1 contrast against cream, well under WCAG
-   * AA's 4.5:1 for text — it stays correct as a button/badge/border
-   * background color (paired with dark green-deep text on top), but
-   * should never be used as the text color itself on a light surface.
-   */
-  --amber-text: #8f580c;
-
-  /* Structure */
-  --border: #dcd3bc;
-
-  /*
-   * RGB-triplet mirrors of the tokens above, consumed by tailwind.config.ts
-   * via rgb(var(--x-rgb) / <alpha-value>) so utilities like bg-background/95
-   * or text-background/70 can apply opacity. Keep in sync with the hex
-   * values above — the hex vars remain the source of truth for direct CSS
-   * usage (e.g. raw SVG fill="var(--green-mid)").
-   */
-  --background-rgb: 250 246 236;
-  --background-alt-rgb: 243 235 218;
-  --foreground-rgb: 27 43 30;
-  --muted-rgb: 116 110 91;
-  --green-deep-rgb: 32 53 31;
-  --green-mid-rgb: 76 122 74;
-  --amber-text-rgb: 143 88 12;
-  --green-light-rgb: 143 191 127;
-  --amber-rgb: 227 160 56;
-  --amber-soft-rgb: 243 217 164;
-  --border-rgb: 220 211 188;
-
-  /* Motion */
-  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-organic-inout: cubic-bezier(0.65, 0, 0.35, 1);
-  --duration-fast: 0.2s;
-  --duration-base: 0.4s;
-  --duration-slow: 0.8s;
+  /* RGB triplets so Tailwind opacity utilities (bg-lime/5 etc.) work.
+     Theme: black + hot pink + cyan. Token names are historical:
+     --violet is the pink, --lime is the cyan accent used for buttons. */
+  --ink: 8 8 12;
+  --surface: 20 18 28;
+  --surface-2: 32 28 44;
+  --line: 52 46 70;
+  --fg: 250 245 252;
+  --muted: 170 160 185;
+  --violet: 236 72 153;
+  --lime: 34 211 238;
 }
 
 * {
-  border-color: var(--border);
+  border-color: rgb(var(--line));
 }
 
 html {
-  background: var(--background);
+  background: rgb(var(--ink));
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: rgb(var(--fg));
+  background: rgb(var(--ink));
 }
 
-/* Selection color, amber to match the brand accent */
 ::selection {
-  background: var(--amber-soft);
-  color: var(--green-deep);
+  background: rgb(var(--lime));
+  color: rgb(var(--ink));
 }
 
-/* Custom scrollbar, thin with green/amber accent */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--green-mid) var(--background-alt);
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background-alt);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--green-mid);
-  border-radius: 999px;
-  border: 2px solid var(--background-alt);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--amber);
-}
-
-/*
- * Consistent, on-brand focus indicator for every focusable element
- * sitewide (buttons, links, inputs, selects, the billing toggle tabs,
- * the range slider) — applies automatically via :focus-visible so
- * mouse/touch interaction stays clean and keyboard navigation always
- * gets a clear, visible ring. Uses --amber-text (not --amber) since the
- * ring sits directly on cream/cream-alt and needs real contrast.
- */
 :focus-visible {
-  outline: 2px solid var(--amber-text);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 2px solid rgb(var(--lime));
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Respect reduced-motion preference: neutralize non-essential motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
 }
 
@@ -133,48 +58,11 @@ html {
   .text-balance {
     text-wrap: balance;
   }
-}
-
-/* Brand-styled range slider (used by the full calculator page) */
-input[type="range"].brand-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--border);
-  outline: none;
-}
-
-input[type="range"].brand-slider:focus-visible {
-  outline: 2px solid var(--amber-text);
-  outline-offset: 4px;
-}
-
-input[type="range"].brand-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--amber);
-  border: 3px solid var(--background);
-  box-shadow: 0 1px 4px rgba(27, 43, 30, 0.35);
-  cursor: pointer;
-}
-
-input[type="range"].brand-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--amber);
-  border: 3px solid var(--background);
-  box-shadow: 0 1px 4px rgba(27, 43, 30, 0.35);
-  cursor: pointer;
-}
-
-input[type="range"].brand-slider::-moz-range-track {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--border);
+  .glow-violet {
+    background: radial-gradient(
+      60% 60% at 50% 0%,
+      rgba(236, 72, 153, 0.28) 0%,
+      rgba(236, 72, 153, 0) 70%
+    );
+  }
 }
