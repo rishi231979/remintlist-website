@@ -6,7 +6,7 @@ export const siteConfig = {
   url: "https://remintlist.com",
   formspreeEndpoint: "https://formspree.io/f/xrenjqoy",
   email: "founder@remintlist.com",
-  affiliateUrl: "https://get.deel.com/dgjn7xkmldy9",
+  affiliateUrl: "https://get.deel.com/remintgetsyoudeel",
   cashbackAmount: "$500",
   payoutDelayDays: 50,
   navLinks: [
