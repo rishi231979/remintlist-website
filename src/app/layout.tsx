@@ -1,57 +1,38 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import { siteConfig } from "@/lib/siteConfig";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
+import "@fontsource/instrument-sans/400.css";
+import "@fontsource/instrument-sans/500.css";
+import "@fontsource/instrument-sans/600.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Cursor from "@/components/Cursor";
+import { site } from "@/lib/siteConfig";
 import "./globals.css";
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: `${siteConfig.siteName}: $500 cashback on Deel`,
-    template: `%s | ${siteConfig.siteName}`,
-  },
-  description: siteConfig.description,
-  icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.ico",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: "Remintlist: qualified leads, closed deals", template: "%s | Remintlist" },
+  description:
+    "Remintlist is a sales and lead generation partner for B2B companies. Pay per lead, per closed deal, or on a monthly retainer.",
+  icons: { icon: "/logo.png", apple: "/logo.png" },
   openGraph: {
-    title: `${siteConfig.siteName}: $500 cashback on Deel`,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    siteName: siteConfig.siteName,
+    title: "Remintlist: qualified leads, closed deals",
+    description: "A sales and lead generation partner for B2B companies.",
+    url: site.url,
+    siteName: "Remintlist",
     type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: `${siteConfig.siteName}: $500 cashback on Deel`,
-    description: siteConfig.description,
+    images: ["/banner.png"],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <body className="font-sans antialiased bg-ink text-fg">
-        <Navbar />
-        <main className="pt-[92px]">{children}</main>
+    <html lang="en">
+      <body className="antialiased">
+        <Cursor />
+        <Header />
+        <main>{children}</main>
         <Footer />
       </body>
     </html>

@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import PartnerForm from "@/components/PartnerForm";
+import { site } from "@/lib/siteConfig";
+
+export const metadata: Metadata = {
+  title: "Partner with Remintlist",
+  description: "Tell us about your B2B product, or book a 30 minute call, to start working with Remintlist.",
+};
+
+export default function Partner() {
+  return (
+    <div className="on-paper mx-auto grid max-w-page gap-14 px-6 py-20 lg:grid-cols-[1fr_1.1fr] lg:py-28">
+      <div>
+        <h1 className="font-display text-6xl font-bold leading-[0.95] md:text-7xl">
+          Let&apos;s talk about selling your product.
+        </h1>
+        <p className="mt-6 max-w-md text-lg leading-relaxed text-slate">
+          Tell us what you sell and how you would like to pay, and we&apos;ll reply with how we would approach it. Prefer
+          to talk now? Book 30 minutes with us.
+        </p>
+        <a
+          href={site.calendar}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-block rounded-full bg-mint px-7 py-3.5 font-semibold text-ink"
+        >
+          Book a 30 minute call
+        </a>
+        <dl className="mt-14 space-y-6 border-t border-line pt-8">
+          <div>
+            <dt className="font-display text-2xl font-bold">What happens next</dt>
+            <dd className="mt-1 max-w-sm text-slate">
+              We read your details, reply within a few working days, and set up a call if it looks like a fit.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-display text-2xl font-bold">What we need to know</dt>
+            <dd className="mt-1 max-w-sm text-slate">
+              Your company, where you sell, and whether you prefer to pay per lead, per closed deal or monthly.
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <PartnerForm />
+    </div>
+  );
+}

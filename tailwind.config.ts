@@ -6,21 +6,17 @@ const config: Config = {
     extend: {
       colors: {
         ink: "rgb(var(--ink) / <alpha-value>)",
-        surface: "rgb(var(--surface) / <alpha-value>)",
-        "surface-2": "rgb(var(--surface-2) / <alpha-value>)",
+        deep: "rgb(var(--deep) / <alpha-value>)",
+        mint: "rgb(var(--mint) / <alpha-value>)",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        slate: "rgb(var(--slate) / <alpha-value>)",
         line: "rgb(var(--line) / <alpha-value>)",
-        fg: "rgb(var(--fg) / <alpha-value>)",
-        muted: "rgb(var(--muted) / <alpha-value>)",
-        violet: "rgb(var(--violet) / <alpha-value>)",
-        lime: "rgb(var(--lime) / <alpha-value>)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ['"Barlow Condensed"', "system-ui", "sans-serif"],
+        sans: ['"Instrument Sans"', "system-ui", "sans-serif"],
       },
-      maxWidth: {
-        page: "1140px",
-      },
+      maxWidth: { page: "1180px" },
     },
   },
   plugins: [],
