@@ -51,6 +51,16 @@ export default function Deel() {
             </li>
           ))}
         </ol>
+        <div className="lg:col-span-2">
+          <a
+            href={site.deelLink}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="inline-block rounded-full bg-ink px-7 py-3.5 font-semibold text-white"
+          >
+            Go to Deel through our link
+          </a>
+        </div>
       </section>
 
       <section className="on-paper border-t border-line bg-white">

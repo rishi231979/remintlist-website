@@ -30,13 +30,13 @@ export default function Partner() {
           <div>
             <dt className="font-display text-2xl font-bold">What happens next</dt>
             <dd className="mt-1 max-w-sm text-slate">
-              We read your details, reply within a few working days, and set up a call if it looks like a fit.
+              We&apos;ll get on a call with you to understand your business and work out how we can help.
             </dd>
           </div>
           <div>
             <dt className="font-display text-2xl font-bold">What we need to know</dt>
             <dd className="mt-1 max-w-sm text-slate">
-              Your company, where you sell, and whether you prefer to pay per lead, per closed deal or monthly.
+              Your company, where you sell, and how you&apos;d prefer to pay (per lead, per closed deal or monthly). If you can, also share your customer lifetime value (LTV), the total revenue a typical customer brings you over their time with you.
             </dd>
           </div>
         </dl>
