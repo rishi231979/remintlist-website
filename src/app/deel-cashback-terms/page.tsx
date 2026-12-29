@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import TrackedLink from "@/components/TrackedLink";
 import { cashbackSteps, site } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -34,9 +35,14 @@ export default function Terms() {
       <h2 className="mt-12 font-display text-4xl font-bold">Questions</h2>
       <p className="mt-3 text-lg">
         Email{" "}
-        <a href={`mailto:${site.email}`} className="font-semibold underline decoration-mint decoration-4 underline-offset-4">
+        <TrackedLink
+          event="email_link_clicked"
+          placement="cashback_terms"
+          href={`mailto:${site.email}`}
+          className="font-semibold underline decoration-mint decoration-4 underline-offset-4"
+        >
           {site.email}
-        </a>{" "}
+        </TrackedLink>{" "}
         before you start signing up, especially if you have already begun with Deel through another route.
       </p>
     </div>

@@ -32,6 +32,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Public PostHog values, inlined into the static export at build time.
+          NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: phc_rP6adNnLRRSskjRm7cniRWwZTvF9ji34YZ4eFgBn9G7W
+          NEXT_PUBLIC_POSTHOG_HOST: https://us.i.posthog.com
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
