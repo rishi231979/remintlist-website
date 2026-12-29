@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HeroVisual from "@/components/HeroVisual";
 import Pipeline from "@/components/Pipeline";
+import TrackedLink from "@/components/TrackedLink";
 import { site } from "@/lib/siteConfig";
 
 export default function Home() {
@@ -17,9 +18,14 @@ export default function Home() {
               conversation and qualify them. You choose how you pay.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <Link href="/partner" className="rounded-full bg-mint px-7 py-3.5 font-semibold text-ink">
+              <TrackedLink
+                event="partner_cta_clicked"
+                placement="home_hero"
+                href="/partner"
+                className="rounded-full bg-mint px-7 py-3.5 font-semibold text-ink"
+              >
                 Book a partner call
-              </Link>
+              </TrackedLink>
               <Link
                 href="/pricing"
                 className="rounded-full border border-white/35 px-7 py-3.5 font-semibold text-white hover:border-mint"
@@ -92,12 +98,22 @@ export default function Home() {
           Selling a B2B product and want more qualified conversations?
         </h2>
         <div className="mt-8 flex flex-wrap gap-4">
-          <Link href="/partner" className="rounded-full bg-ink px-7 py-3.5 font-semibold text-white">
+          <TrackedLink
+            event="partner_cta_clicked"
+            placement="home_bottom"
+            href="/partner"
+            className="rounded-full bg-ink px-7 py-3.5 font-semibold text-white"
+          >
             Partner with us
-          </Link>
-          <a href={`mailto:${site.email}`} className="rounded-full border border-ink/30 px-7 py-3.5 font-semibold hover:border-ink">
+          </TrackedLink>
+          <TrackedLink
+            event="email_link_clicked"
+            placement="home_bottom"
+            href={`mailto:${site.email}`}
+            className="rounded-full border border-ink/30 px-7 py-3.5 font-semibold hover:border-ink"
+          >
             Email {site.email}
-          </a>
+          </TrackedLink>
         </div>
       </section>
     </>

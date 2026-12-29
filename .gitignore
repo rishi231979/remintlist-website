@@ -27,6 +27,7 @@ yarn-error.log*
 
 # env files (all, including .env, .env.local, .env.production, etc.)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -45,3 +46,4 @@ Desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.env.local

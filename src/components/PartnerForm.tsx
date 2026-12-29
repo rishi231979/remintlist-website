@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import posthog from "posthog-js";
+import TrackedLink from "@/components/TrackedLink";
 import { site } from "@/lib/siteConfig";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -30,8 +32,18 @@ export default function PartnerForm() {
         body: data,
       });
       setStatus(res.ok ? "sent" : "error");
+      // No form fields: the form promises its details are only used to reply.
+      if (res.ok) {
+        posthog.capture("partner_enquiry_submitted");
+        posthog.logger.info("partner enquiry delivered to form service", { status_code: res.status });
+      } else {
+        posthog.capture("partner_enquiry_failed", { failure_type: "http", status_code: res.status });
+        posthog.logger.error("partner enquiry rejected by form service", { status_code: res.status });
+      }
     } catch {
       setStatus("error");
+      posthog.capture("partner_enquiry_failed", { failure_type: "network" });
+      posthog.logger.error("partner enquiry request did not complete", { failure_type: "network" });
     }
   }
 
@@ -42,14 +54,16 @@ export default function PartnerForm() {
         <p className="mt-3 text-white/75">
           We&apos;ll reply from {site.email}. To speed things up, you can also book a call straight away.
         </p>
-        <a
+        <TrackedLink
+          event="booking_link_clicked"
+          placement="enquiry_success"
           href={site.calendar}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-6 inline-block rounded-full bg-mint px-6 py-3 font-semibold text-ink"
         >
           Book a 30 minute call
-        </a>
+        </TrackedLink>
       </div>
     );
   }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import TrackedLink from "@/components/TrackedLink";
 import { cashbackSteps, site } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -20,14 +21,16 @@ export default function Deel() {
             through email and LinkedIn outreach, as an independent partner.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-5">
-            <a
+            <TrackedLink
+              event="deel_referral_link_clicked"
+              placement="deel_hero"
               href={site.deelLink}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="rounded-full bg-mint px-7 py-3.5 font-semibold text-ink"
             >
               Go to Deel and claim the cashback
-            </a>
+            </TrackedLink>
             <Link href="/deel-cashback-terms" className="font-semibold underline decoration-mint decoration-4 underline-offset-4">
               Read the cashback terms
             </Link>
@@ -52,14 +55,16 @@ export default function Deel() {
           ))}
         </ol>
         <div className="lg:col-span-2">
-          <a
+          <TrackedLink
+            event="deel_referral_link_clicked"
+            placement="deel_steps"
             href={site.deelLink}
             target="_blank"
             rel="noopener noreferrer sponsored"
             className="inline-block rounded-full bg-ink px-7 py-3.5 font-semibold text-white"
           >
             Go to Deel through our link
-          </a>
+          </TrackedLink>
         </div>
       </section>
 

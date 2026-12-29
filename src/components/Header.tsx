@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
+import TrackedLink from "./TrackedLink";
 import { site } from "@/lib/siteConfig";
 
 export default function Header() {
@@ -34,12 +35,14 @@ export default function Header() {
           ))}
         </nav>
 
-        <Link
+        <TrackedLink
+          event="partner_cta_clicked"
+          placement="header"
           href="/partner"
           className="hidden rounded-full bg-mint px-5 py-2.5 text-[15px] font-semibold text-ink lg:inline-block"
         >
           Book a call
-        </Link>
+        </TrackedLink>
 
         <button
           type="button"

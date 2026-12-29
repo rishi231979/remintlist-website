@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import TrackedLink from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -49,9 +49,14 @@ export default function Pricing() {
         <p className="max-w-lg font-display text-4xl font-bold leading-[1.02]">
           Not sure which fits? Tell us what you sell and we&apos;ll recommend one.
         </p>
-        <Link href="/partner" className="rounded-full bg-mint px-7 py-3.5 font-semibold text-ink">
+        <TrackedLink
+          event="partner_cta_clicked"
+          placement="pricing_bottom"
+          href="/partner"
+          className="rounded-full bg-mint px-7 py-3.5 font-semibold text-ink"
+        >
           Partner with us
-        </Link>
+        </TrackedLink>
       </div>
     </div>
   );

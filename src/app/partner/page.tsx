@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PartnerForm from "@/components/PartnerForm";
+import TrackedLink from "@/components/TrackedLink";
 import { site } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -18,14 +19,16 @@ export default function Partner() {
           Tell us what you sell and how you would like to pay, and we&apos;ll reply with how we would approach it. Prefer
           to talk now? Book 30 minutes with us.
         </p>
-        <a
+        <TrackedLink
+          event="booking_link_clicked"
+          placement="partner_page"
           href={site.calendar}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-8 inline-block rounded-full bg-mint px-7 py-3.5 font-semibold text-ink"
         >
           Book a 30 minute call
-        </a>
+        </TrackedLink>
         <dl className="mt-14 space-y-6 border-t border-line pt-8">
           <div>
             <dt className="font-display text-2xl font-bold">What happens next</dt>

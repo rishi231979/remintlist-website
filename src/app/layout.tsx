@@ -7,6 +7,7 @@ import "@fontsource/instrument-sans/600.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
+import PostHogInit from "@/components/PostHogInit";
 import { site } from "@/lib/siteConfig";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className="antialiased">
+        <PostHogInit />
         <Cursor />
         <Header />
         <main>{children}</main>

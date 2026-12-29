@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import TrackedLink from "./TrackedLink";
 import { site } from "@/lib/siteConfig";
 
 export default function Footer() {
@@ -24,14 +25,26 @@ export default function Footer() {
           </ul>
           <ul className="mt-6 space-y-2">
             <li>
-              <a href={`mailto:${site.email}`} className="hover:text-mint">
+              <TrackedLink
+                event="email_link_clicked"
+                placement="footer"
+                href={`mailto:${site.email}`}
+                className="hover:text-mint"
+              >
                 {site.email}
-              </a>
+              </TrackedLink>
             </li>
             <li>
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-mint">
+              <TrackedLink
+                event="linkedin_link_clicked"
+                placement="footer"
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-mint"
+              >
                 LinkedIn
-              </a>
+              </TrackedLink>
             </li>
             <li>{site.address}</li>
           </ul>
