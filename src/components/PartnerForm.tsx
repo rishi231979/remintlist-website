@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import posthog from "posthog-js";
 import { site } from "@/lib/siteConfig";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -29,6 +30,13 @@ export default function PartnerForm() {
         headers: { Accept: "application/json" },
         body: data,
       });
+      if (res.ok) {
+        // No name or email is sent to analytics, only the non-identifying answers.
+        posthog.capture("partner_form_submitted", {
+          pricing_structure: String(data.get("pricing_structure") ?? ""),
+          country: String(data.get("country") ?? ""),
+        });
+      }
       setStatus(res.ok ? "sent" : "error");
     } catch {
       setStatus("error");

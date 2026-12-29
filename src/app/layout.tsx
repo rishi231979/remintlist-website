@@ -7,6 +7,7 @@ import "@fontsource/instrument-sans/600.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
+import Analytics from "@/components/Analytics";
 import { site } from "@/lib/siteConfig";
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className="antialiased">
         <Cursor />
+        <Analytics />
         <Header />
         <main>{children}</main>
         <Footer />
